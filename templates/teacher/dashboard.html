@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="brand">
+        👨‍🏫 EduAI Teacher
+    </div>
+
+    <div>
+
+        <span>
+            👋 {{ session["name"] }}
+        </span>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+<main class="container">
+
+    <div class="hero">
+
+        <div>
+
+            <p class="small-title">
+                TEACHER PORTAL
+            </p>
+
+            <h1>
+                Teacher Dashboard 👨‍🏫
+            </h1>
+
+            <p>
+                Manage students, marks, attendance and assignments.
+            </p>
+
+        </div>
+
+        <div class="hero-icon">
+            📚
+        </div>
+
+    </div>
+
+
+    <section class="grid-3">
+
+        <div class="stat-card">
+
+            <span>👨‍🎓</span>
+
+            <h3>
+                {{ students|length }}
+            </h3>
+
+            <p>Students</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>📝</span>
+
+            <h3>
+                {{ assignments|length }}
+            </h3>
+
+            <p>Assignments</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>📚</span>
+
+            <h3>
+                {{ courses|length }}
+            </h3>
+
+            <p>Courses</p>
+
+        </div>
+
+    </section>
+
+
+    <section class="grid-2">
+
+        <div class="card">
+
+            <h2>📊 Add Student Marks</h2>
+
+            <form
+                method="POST"
+                action="{{ url_for('add_mark') }}"
+            >
+
+                <label>Student</label>
+
+                <select name="student_id" required>
+
+                    {% for student in students %}
+
+                    <option value="{{ student.id }}">
+                        {{ student.name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <label>Subject</label>
+
+                <input
+                    name="subject"
+                    placeholder="Mathematics"
+                    required
+                >
+
+                <label>Marks</label>
+
+                <input
+                    type="number"
+                    name="marks"
+                    min="0"
+                    required
+                >
+
+                <label>Maximum Marks</label>
+
+                <input
+                    type="number"
+                    name="max_marks"
+                    value="100"
+                    required
+                >
+
+                <button class="primary-btn">
+                    ➕ Add Marks
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>📅 Attendance</h2>
+
+            <form
+                method="POST"
+                action="{{ url_for('add_attendance') }}"
+            >
+
+                <label>Student</label>
+
+                <select name="student_id" required>
+
+                    {% for student in students %}
+
+                    <option value="{{ student.id }}">
+                        {{ student.name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <label>Subject</label>
+
+                <input
+                    name="subject"
+                    placeholder="Python"
+                    required
+                >
+
+                <label>Attendance %</label>
+
+                <input
+                    type="number"
+                    name="percentage"
+                    min="0"
+                    max="100"
+                    required
+                >
+
+                <button class="primary-btn">
+                    📅 Update Attendance
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <section class="card">
+
+        <h2>📝 Create Assignment</h2>
+
+        <form
+            method="POST"
+            action="{{ url_for('create_assignment') }}"
+            class="form-grid"
+        >
+
+            <div>
+
+                <label>Title</label>
+
+                <input
+                    name="title"
+                    placeholder="Python Project"
+                    required
+                >
+
+            </div>
+
+            <div>
+
+                <label>Subject</label>
+
+                <input
+                    name="subject"
+                    placeholder="Python"
+                    required
+                >
+
+            </div>
+
+            <div>
+
+                <label>Due Date</label>
+
+                <input
+                    type="date"
+                    name="due_date"
+                    required
+                >
+
+            </div>
+
+            <div class="full">
+
+                <label>Description</label>
+
+                <textarea
+                    name="description"
+                    placeholder="Assignment details..."
+                ></textarea>
+
+            </div>
+
+            <button class="primary-btn">
+                🚀 Create Assignment
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <section class="card">
+
+        <h2>🤖 AI Student Performance</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Student</th>
+                    <th>Username</th>
+                    <th>AI Analysis</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <td>
+                        {{ student.name }}
+                    </td>
+
+                    <td>
+                        {{ student.username }}
+                    </td>
+
+                    <td>
+
+                        <a
+                            class="small-btn"
+                            href="{{ url_for('teacher_ai', student_id=student.id) }}"
+                        >
+                            🤖 Analyze Student
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+</body>
+
+</html>

@@ -13,8 +13,8 @@ class Config:
     MYSQL_PORT = os.getenv("MYSQL_PORT", "3306")
     MYSQL_DATABASE = os.getenv("MYSQL_DATABASE")
 
-    encoded_user = quote_plus(MYSQL_USER)
-    encoded_password = quote_plus(MYSQL_PASSWORD)
+    encoded_user = quote_plus(MYSQL_USER or "")
+    encoded_password = quote_plus(MYSQL_PASSWORD or "")
 
     SQLALCHEMY_DATABASE_URI = (
         f"mysql+pymysql://{encoded_user}:{encoded_password}"
@@ -23,4 +23,7 @@ class Config:
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+    JWT_SECRET_KEY = os.getenv(
+        "JWT_SECRET_KEY",
+        "change-this-secret"
+    )

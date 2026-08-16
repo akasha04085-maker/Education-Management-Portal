@@ -1,145 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login | Education Management Portal</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>EduAI - Education Management Portal</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
 </head>
 
-<body>
+<body class="login-page">
 
-    <div class="login-container">
+    <div class="login-card">
 
-        <h1>Education Management Portal</h1>
+        <div class="login-logo">
+            🎓
+        </div>
 
-        <h2>Login</h2>
+        <h1>EduAI Portal</h1>
 
-        <form id="loginForm">
+        <p class="subtitle">
+            AI-Powered Academic Intelligence
+        </p>
 
-            <label for="user_id">User ID</label>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Username</label>
 
             <input
                 type="text"
-                id="user_id"
-                placeholder="Enter Student / Teacher / Admin ID"
+                name="username"
+                placeholder="Enter username"
                 required
             >
 
-            <label for="password">Password</label>
+            <label>Password</label>
 
             <input
                 type="password"
-                id="password"
+                name="password"
                 placeholder="Enter password"
                 required
             >
 
-            <button type="submit">
-                Login
+            <button class="primary-btn" type="submit">
+                🚀 Login
             </button>
 
         </form>
 
-        <p id="message"></p>
+        <div class="demo-login">
+
+            <strong>Demo Accounts</strong>
+
+            <p>🛠️ Admin: admin / admin123</p>
+
+            <p>👨‍🏫 Teacher: teacher / teacher123</p>
+
+            <p>👨‍🎓 Student: student / student123</p>
+
+        </div>
 
     </div>
 
-
-    <script>
-
-        document
-            .getElementById("loginForm")
-            .addEventListener("submit", async function(event) {
-
-                event.preventDefault();
-
-                const user_id =
-                    document.getElementById("user_id").value;
-
-                const password =
-                    document.getElementById("password").value;
-
-                const message =
-                    document.getElementById("message");
-
-                try {
-
-                    const response = await fetch(
-                        "/api/auth/login",
-                        {
-                            method: "POST",
-
-                            headers: {
-                                "Content-Type": "application/json"
-                            },
-
-                            body: JSON.stringify({
-                                user_id: user_id,
-                                password: password
-                            })
-                        }
-                    );
-
-                    const data = await response.json();
-
-                    if (!response.ok) {
-
-                        message.innerText = data.message;
-
-                        return;
-                    }
-
-                    // Store JWT
-                    localStorage.setItem(
-                        "access_token",
-                        data.token
-                    );
-
-                    localStorage.setItem(
-                        "user",
-                        JSON.stringify(data.user)
-                    );
-
-
-                    // Role-based redirection
-
-                    if (data.user.role === "student") {
-
-                        window.location.href =
-                            "/student/dashboard";
-
-                    } else if (data.user.role === "teacher") {
-
-                        window.location.href =
-                            "/teacher/dashboard";
-
-                    } else if (data.user.role === "admin") {
-
-                        window.location.href =
-                            "/admin/dashboard";
-
-                    } else {
-
-                        message.innerText =
-                            "Unknown user role.";
-
-                    }
-
-                } catch (error) {
-
-                    message.innerText =
-                        "Server connection failed.";
-
-                    console.error(error);
-
-                }
-
-            });
-
-    </script>
-
 </body>
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduAI | Login</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
 </html>

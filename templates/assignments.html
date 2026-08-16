@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Assignments | Education Management Portal
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+
+<header class="main-header">
+
+    <div class="brand">
+
+        <div class="logo">
+            EP
+        </div>
+
+        <div class="brand-text">
+
+            <h1>
+                EDUCATION MANAGEMENT PORTAL
+            </h1>
+
+            <p>
+                🎓 Smart Academic Intelligence Platform
+            </p>
+
+        </div>
+
+    </div>
+
+    <a
+        href="/login"
+        class="login-btn"
+    >
+        🔐 Login Portal
+    </a>
+
+</header>
+
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <a href="/">
+            🏠 Home
+        </a>
+
+        <a href="/courses">
+            📚 Courses
+        </a>
+
+        <a href="/academics">
+            🎓 Academics
+        </a>
+
+        <a href="/examinations">
+            📝 Examinations
+        </a>
+
+        <a
+            href="/assignments"
+            class="active"
+        >
+            📄 Assignments
+        </a>
+
+        <a href="/announcements">
+            📢 Announcements
+        </a>
+
+        <a href="/contact">
+            📞 Contact
+        </a>
+
+    </div>
+
+</nav>
+
+
+<section class="page-hero">
+
+    <span class="section-label">
+        📄 LEARNING ACTIVITIES
+    </span>
+
+    <h2>
+        Assignments
+    </h2>
+
+    <p>
+        Manage academic assignments, submission
+        deadlines and teacher feedback.
+    </p>
+
+</section>
+
+
+<section class="page-section">
+
+    <div class="info-grid">
+
+
+        <div class="info-card">
+
+            <div class="course-icon">
+                📄
+            </div>
+
+            <h3>
+                View Assignments
+            </h3>
+
+            <p>
+                Students can view active assignments,
+                instructions and deadlines.
+            </p>
+
+            <a href="/login">
+                Login to View →
+            </a>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <div class="course-icon">
+                📤
+            </div>
+
+            <h3>
+                Submit Assignment
+            </h3>
+
+            <p>
+                Upload completed work and track
+                assignment submission status.
+            </p>
+
+            <a href="/login">
+                Submit Work →
+            </a>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <div class="course-icon">
+                👨‍🏫
+            </div>
+
+            <h3>
+                Teacher Evaluation
+            </h3>
+
+            <p>
+                Teachers can review submissions,
+                provide feedback and assign marks.
+            </p>
+
+            <a href="/login">
+                Teacher Portal →
+            </a>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <div class="course-icon">
+                🤖
+            </div>
+
+            <h3>
+                AI Feedback
+            </h3>
+
+            <p>
+                AI-powered feedback identifies
+                improvement areas and learning gaps.
+            </p>
+
+            <a href="/login">
+                Explore AI →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <div class="footer-bottom">
+        © 2026 Education Management Portal 🤖
+    </div>
+
+</footer>
+
+
+</body>
+</html>

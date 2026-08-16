@@ -10,56 +10,473 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Education Management Portal</title>
+    <title>EduAI | Education Management Portal</title>
 
     <link
         rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}"
+        href="{{ url_for('static', filename='style.css') }}"
     >
 
 </head>
 
 <body>
 
-    <nav>
+<nav class="public-nav">
 
-        <h2>Education Portal</h2>
+    <div class="brand">
+        🎓 EduAI
+    </div>
 
-        <div>
+    <div class="nav-links">
 
-            <a href="/">Home</a>
+        <a href="#home">Home</a>
 
-            <a href="/courses">Courses</a>
+        <a href="#features">Features</a>
 
-            <a href="/contact">Contact</a>
+        <a href="#academics">Academics</a>
 
-            <a href="/login">Login</a>
+        <a href="#about">About</a>
 
-        </div>
+        <a
+            href="{{ url_for('login') }}"
+            class="nav-login"
+        >
+            🔐 Login
+        </a>
 
-    </nav>
+    </div>
+
+</nav>
 
 
-    <main>
+<!-- HERO -->
+
+<section class="public-hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-badge">
+            🤖 AI-POWERED EDUCATION PLATFORM
+        </span>
 
         <h1>
-            Education Management Portal
+            Smarter Education.
+            <br>
+            <span>Better Outcomes.</span>
         </h1>
 
         <p>
-            Smart Academic Management
-            Powered by AI
+            A complete education management platform connecting
+            students, teachers and administrators with
+            intelligent academic insights.
         </p>
 
-        <a href="/courses">
-            Explore Courses
-        </a>
+        <div class="hero-buttons">
 
-        <a href="/login">
-            Login to Portal
-        </a>
+            <a
+                href="{{ url_for('login') }}"
+                class="hero-btn primary"
+            >
+                🚀 Get Started
+            </a>
 
-    </main>
+            <a
+                href="#features"
+                class="hero-btn secondary"
+            >
+                Explore Platform →
+            </a>
+
+        </div>
+
+        <div class="hero-mini-stats">
+
+            <div>
+                <strong>👨‍🎓</strong>
+                <span>Students</span>
+            </div>
+
+            <div>
+                <strong>👨‍🏫</strong>
+                <span>Teachers</span>
+            </div>
+
+            <div>
+                <strong>🤖</strong>
+                <span>AI Insights</span>
+            </div>
+
+            <div>
+                <strong>🛠️</strong>
+                <span>Administration</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="ai-orb">
+
+            <div class="orb-icon">
+                🧠
+            </div>
+
+            <div class="orb-text">
+                AI
+                <br>
+                Intelligence
+            </div>
+
+        </div>
+
+        <div class="floating-card card-one">
+            📊
+            <strong>Performance</strong>
+            <small>Real-time analytics</small>
+        </div>
+
+        <div class="floating-card card-two">
+            🎯
+            <strong>Personalized</strong>
+            <small>Learning recommendations</small>
+        </div>
+
+        <div class="floating-card card-three">
+            📈
+            <strong>Progress</strong>
+            <small>Academic tracking</small>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="public-section" id="features">
+
+    <div class="section-heading">
+
+        <span>
+            ✨ PLATFORM FEATURES
+        </span>
+
+        <h2>
+            Everything your institution needs
+        </h2>
+
+        <p>
+            One intelligent platform for managing
+            the complete academic ecosystem.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon student-icon">
+                👨‍🎓
+            </div>
+
+            <h3>
+                Student Experience
+            </h3>
+
+            <p>
+                Students can view courses, marks,
+                attendance, assignments and receive
+                personalized academic recommendations.
+            </p>
+
+            <a href="{{ url_for('login') }}">
+                Student Portal →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon teacher-icon">
+                👨‍🏫
+            </div>
+
+            <h3>
+                Teacher Experience
+            </h3>
+
+            <p>
+                Teachers can manage students, marks,
+                attendance and assignments while
+                analyzing student performance.
+            </p>
+
+            <a href="{{ url_for('login') }}">
+                Teacher Portal →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon admin-icon">
+                🛠️
+            </div>
+
+            <h3>
+                Administration
+            </h3>
+
+            <p>
+                Administrators can manage users,
+                teachers, students, courses and
+                the complete academic ecosystem.
+            </p>
+
+            <a href="{{ url_for('login') }}">
+                Admin Portal →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card ai-feature">
+
+            <div class="feature-icon ai-icon">
+                🤖
+            </div>
+
+            <h3>
+                AI Academic Intelligence
+            </h3>
+
+            <p>
+                Analyze academic performance,
+                detect weak subjects, predict risk
+                and provide personalized recommendations.
+            </p>
+
+            <a href="{{ url_for('login') }}">
+                Explore AI →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ACADEMICS -->
+
+<section class="academic-section" id="academics">
+
+    <div class="academic-content">
+
+        <span class="section-label">
+            📚 ACADEMIC MANAGEMENT
+        </span>
+
+        <h2>
+            Complete academic visibility
+        </h2>
+
+        <p>
+            Bring courses, examinations, assignments,
+            attendance and performance into one
+            connected platform.
+        </p>
+
+        <div class="academic-list">
+
+            <div>
+                <span>📚</span>
+                <strong>Courses & Academics</strong>
+            </div>
+
+            <div>
+                <span>📝</span>
+                <strong>Assignments & Exams</strong>
+            </div>
+
+            <div>
+                <span>📅</span>
+                <strong>Attendance Management</strong>
+            </div>
+
+            <div>
+                <span>📊</span>
+                <strong>Performance Analytics</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="academic-dashboard">
+
+        <div class="dashboard-top">
+
+            <span>Academic Overview</span>
+
+            <span>📈 2026</span>
+
+        </div>
+
+        <div class="fake-chart">
+
+            <div class="chart-bar bar-1"></div>
+            <div class="chart-bar bar-2"></div>
+            <div class="chart-bar bar-3"></div>
+            <div class="chart-bar bar-4"></div>
+            <div class="chart-bar bar-5"></div>
+            <div class="chart-bar bar-6"></div>
+
+        </div>
+
+        <div class="dashboard-bottom">
+
+            <div>
+                <small>Attendance</small>
+                <strong>86%</strong>
+            </div>
+
+            <div>
+                <small>Performance</small>
+                <strong>78%</strong>
+            </div>
+
+            <div>
+                <small>Assignments</small>
+                <strong>8/10</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AI -->
+
+<section class="ai-public-section">
+
+    <div class="ai-public-icon">
+        🤖
+    </div>
+
+    <div>
+
+        <span class="section-label">
+            🧠 INTELLIGENT ACADEMICS
+        </span>
+
+        <h2>
+            Turn academic data into actionable insights
+        </h2>
+
+        <p>
+            EduAI analyzes marks and attendance to identify
+            weak areas, detect academic risk and recommend
+            personalized learning strategies.
+        </p>
+
+    </div>
+
+    <div class="ai-process">
+
+        <span>📊 Marks</span>
+
+        <b>→</b>
+
+        <span>📅 Attendance</span>
+
+        <b>→</b>
+
+        <span>🧠 AI</span>
+
+        <b>→</b>
+
+        <span>💡 Recommendation</span>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="public-section about-section" id="about">
+
+    <div class="section-heading">
+
+        <span>
+            🏫 ABOUT EDUAI
+        </span>
+
+        <h2>
+            Built for modern education
+        </h2>
+
+        <p>
+            EduAI connects the people who make education
+            successful — students, teachers and administrators —
+            through one intelligent platform.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta-section">
+
+    <h2>
+        Ready to transform your academic experience? 🚀
+    </h2>
+
+    <p>
+        Access your personalized EduAI portal today.
+    </p>
+
+    <a
+        href="{{ url_for('login') }}"
+        class="hero-btn primary"
+    >
+        🔐 Login to Portal
+    </a>
+
+</section>
+
+
+<footer>
+
+    <div>
+        🎓 <strong>EduAI</strong>
+    </div>
+
+    <p>
+        AI-Powered Academic Intelligence Platform
+    </p>
+
+    <span>
+        © 2026 EduAI
+    </span>
+
+</footer>
+
 
 </body>
 

@@ -13,7 +13,7 @@ bcrypt = Bcrypt()
 @auth_bp.route("/login", methods=["POST"])
 def login():
 
-    data = request.get_json()
+    data = request.get_json(silent=True)
 
     if not data:
         return jsonify({
@@ -30,7 +30,11 @@ def login():
             "message": "User ID and password are required"
         }), 400
 
-    user = User.query.filter_by(user_id=user_id).first()
+    user_id = user_id.strip()
+
+    user = User.query.filter_by(
+        user_id=user_id
+    ).first()
 
     if not user:
         return jsonify({
@@ -44,7 +48,10 @@ def login():
             "message": "Account is inactive"
         }), 403
 
-    if not bcrypt.check_password_hash(user.password, password):
+    if not bcrypt.check_password_hash(
+        user.password,
+        password
+    ):
         return jsonify({
             "success": False,
             "message": "Invalid User ID or password"

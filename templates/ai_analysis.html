@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Academic Intelligence</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="brand">
+        🤖 AI Academic Intelligence
+    </div>
+
+    <div>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <div class="ai-header">
+
+        <div>
+
+            <p class="small-title">
+                ARTIFICIAL INTELLIGENCE
+            </p>
+
+            <h1>
+                🤖 Academic Intelligence Report
+            </h1>
+
+            <p>
+                Personalized performance analysis for
+                <strong>{{ student.name }}</strong>
+            </p>
+
+        </div>
+
+        <div class="ai-big-icon">
+            🧠
+        </div>
+
+    </div>
+
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <span>📊</span>
+
+            <h3>
+                {{ analysis.score }}%
+            </h3>
+
+            <p>Overall Performance</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>📅</span>
+
+            <h3>
+                {{ analysis.attendance }}%
+            </h3>
+
+            <p>Attendance</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>🎯</span>
+
+            <h3>
+                {{ analysis.status }}
+            </h3>
+
+            <p>Performance Status</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>⚡</span>
+
+            <h3>
+                {{ analysis.risk }}
+            </h3>
+
+            <p>Risk Prediction</p>
+
+        </div>
+
+    </section>
+
+
+    <section class="grid-2">
+
+        <div class="card">
+
+            <h2>⚠️ Areas Requiring Attention</h2>
+
+            {% if analysis.weak_subjects %}
+
+                {% for subject in analysis.weak_subjects %}
+
+                <div class="subject-warning">
+
+                    <span>📉</span>
+
+                    <strong>
+                        {{ subject }}
+                    </strong>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="success-box">
+
+                    🎉 No major weak subjects detected.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>🏆 Strong Subjects</h2>
+
+            {% if analysis.strong_subjects %}
+
+                {% for subject in analysis.strong_subjects %}
+
+                <div class="subject-success">
+
+                    <span>🌟</span>
+
+                    <strong>
+                        {{ subject }}
+                    </strong>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    Keep improving to identify strong subjects.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <section class="ai-recommendation">
+
+        <div class="robot">
+            🤖
+        </div>
+
+        <div>
+
+            <h2>
+                AI Personalized Recommendation
+            </h2>
+
+            <p>
+                {{ analysis.recommendation }}
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="card">
+
+        <h2>🧠 How AI Makes the Prediction</h2>
+
+        <div class="ai-flow">
+
+            <div>
+                📊
+                <strong>Marks</strong>
+            </div>
+
+            <span>→</span>
+
+            <div>
+                📅
+                <strong>Attendance</strong>
+            </div>
+
+            <span>→</span>
+
+            <div>
+                🧠
+                <strong>AI Analysis</strong>
+            </div>
+
+            <span>→</span>
+
+            <div>
+                ⚡
+                <strong>Risk Score</strong>
+            </div>
+
+            <span>→</span>
+
+            <div>
+                💡
+                <strong>Recommendation</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+
+</html>
